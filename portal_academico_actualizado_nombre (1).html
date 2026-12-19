@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portal académico — demostración</title>
+<style>
+:root{--blue:#2998ca;--dark:#263746;--line:#dce2e7;--bg:#f1f3f6}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:#34404a;font-size:14px}
+.top{height:58px;background:#fff;border-bottom:1px solid #d9e0e5;display:flex;align-items:center;padding:0 20px;gap:18px}
+.brand{font-weight:700;color:#244e68;font-size:18px}.brand small{display:block;font-weight:400;color:#7c8992;font-size:10px;margin-top:2px}
+.demo{margin-left:auto;background:#fff2d8;color:#875c00;border:1px solid #f1d99f;border-radius:4px;padding:6px 9px;font-size:11px;font-weight:bold}
+.layout{display:flex;min-height:calc(100vh - 90px)}
+.sidebar{width:190px;background:#fff;border-right:1px solid #e0e4e8;padding:20px 14px;flex-shrink:0}
+.avatar{width:68px;height:68px;border-radius:50%;background:#e5edf2;color:#486577;display:grid;place-items:center;margin:0 auto 12px;font-size:25px}
+.student{text-align:center;font-size:11px;font-weight:bold;line-height:1.5;margin-bottom:22px}
+.nav{padding:12px 8px;border-top:1px solid #edf0f2;color:#53616c;font-size:12px}
+.main{max-width:1050px;width:100%;margin:28px auto;padding:0 24px 45px}
+.heading{background:white;border:1px solid #e5e8eb;text-align:center;padding:18px;font-size:23px;font-weight:300;color:#707a82;margin-bottom:14px}
+.notice{background:#fff;border:1px solid #e2e6e9;border-bottom:2px solid #4bb1bf;padding:13px 15px;font-size:12px;font-weight:bold;line-height:1.5;margin-bottom:18px}
+.panel{background:#fff;border:1px solid #e5e8eb;padding:18px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px}
+.field label{display:block;font-size:11px;font-weight:bold;color:#66727b;margin-bottom:5px}
+.field input{width:100%;height:31px;border:1px solid #dce1e5;padding:6px 9px;color:#45525b;background:#fff;border-radius:2px}
+.full{grid-column:1/-1}
+.meta{font-size:12px;margin:17px 0 10px;line-height:1.8}
+.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:790px;font-size:11px}
+th,td{border:1px solid #dfe4e8;padding:9px 7px;text-align:center}
+th{background:#f5f7f8;color:#58646d;font-size:10px}
+td.subject{text-align:left;color:#16769c;font-weight:bold;min-width:190px}
+td input{width:100%;min-width:48px;border:1px solid transparent;background:transparent;padding:4px;text-align:center;font:inherit;color:inherit}
+td input:focus{outline:1px solid var(--blue);background:#fff}
+td.subject input{text-align:left;min-width:175px;color:#16769c;font-weight:bold}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+button{border:0;background:var(--blue);color:white;padding:9px 14px;border-radius:3px;cursor:pointer;font-size:12px}
+button.secondary{background:#6d7b84}button.danger{background:#b64b4b}
+.obs{margin-top:20px}.obs label{font-size:12px;font-weight:bold;display:block;margin-bottom:7px}
+textarea{width:100%;min-height:80px;border:1px solid #dce1e5;padding:10px;resize:vertical;font:inherit}
+.bottom-actions{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+footer{text-align:center;color:#89939a;font-size:10px;padding:14px}
+@media(max-width:650px){.sidebar{width:115px;padding:15px 8px}.main{padding:0 10px 30px;margin:15px auto}.heading{font-size:18px}.fields{grid-template-columns:1fr}.full{grid-column:auto}.panel{padding:12px}.demo{font-size:9px}.top{padding:0 12px}}
+@media print{body{background:#fff;font-size:11px}.top,.sidebar,.notice,.actions,.bottom-actions{display:none!important}.layout{display:block}.main{margin:0;padding:0;max-width:none}.heading{border:0;margin:0 0 10px;padding:8px;font-size:19px}.panel{border:0;padding:0}.field input,td input,textarea{border:0!important;padding:2px!important;background:transparent!important;color:#222!important}.fields{gap:7px 14px}.meta{margin:10px 0 5px}table{min-width:0;font-size:9px}th,td{padding:5px 3px}td.subject{min-width:0}footer{display:none}.obs textarea{min-height:45px}}
+
+.login-screen{position:fixed;inset:0;z-index:1000;background:linear-gradient(135deg,#eaf1f5,#f7f9fb);display:grid;place-items:center;padding:20px}
+.login-card{width:min(390px,100%);background:#fff;border:1px solid #dce4e9;border-radius:8px;padding:28px;box-shadow:0 12px 36px #26374618}
+.login-card h2{margin:0 0 7px;color:#29485d;font-size:21px}.login-card p{margin:0 0 22px;color:#74818a;font-size:12px;line-height:1.5}
+.login-card label{display:block;font-size:12px;font-weight:bold;margin:13px 0 6px;color:#56636c}
+.login-card input{width:100%;height:40px;border:1px solid #d5dde3;border-radius:4px;padding:8px 10px;font-size:14px}
+.login-card button{width:100%;margin-top:19px;height:40px}.login-error{color:#b33b3b;font-size:12px;min-height:16px;margin-top:10px}
+.login-note{font-size:10px;color:#929ba1;margin-top:15px;line-height:1.4}
+@media print{.login-screen{display:none!important}}
+
+</style>
+</head>
+<body>
+
+<div class="login-screen" id="loginScreen">
+  <form class="login-card" onsubmit="return login(event)">
+    <h2>Iniciar sesión</h2>
+    <p>Ingresa tus credenciales para abrir la demostración del portal académico.</p>
+    <label for="loginUser">Usuario</label>
+    <input id="loginUser" autocomplete="username" placeholder="Nombre de usuario" required>
+    <label for="loginPass">Contraseña</label>
+    <input id="loginPass" type="password" autocomplete="current-password" placeholder="Contraseña" required>
+    <button type="submit">Iniciar sesión</button>
+    <div class="login-error" id="loginError" aria-live="polite"></div>
+    <div class="login-note">Acceso de demostración: usuario Alexander Caiza y contraseña Alex1911. No ingreses información privada.</div>
+  </form>
+</div>
+
+<header class="top">
+  <div class="brand">Portal académico <small>Consulta de matrícula y calificaciones</small></div>
+  <span class="demo">SITIO DE DEMOSTRACIÓN · NO OFICIAL</span>
+</header>
+<div class="layout">
+<aside class="sidebar">
+  <div class="avatar">👤</div>
+  <div class="student" id="sideName">ALEXANDER VALENTINO CAIZA SALINAS<br><span style="font-weight:normal">Estudiante</span></div>
+  <div class="nav">Escritorio</div><div class="nav">Estudiante</div><div class="nav">Publicaciones</div><div class="nav">Trámites estudiantiles</div>
+</aside>
+<main class="main">
+  <div class="heading">Detalle de asignaturas de la matrícula</div>
+  <div class="notice">Revise que la información académica sea correcta. Portal académico de demostración.</div>
+  <section class="panel">
+    <div class="fields">
+      <div class="field"><label>Período:</label><input id="periodo" value="Período 2026 - 25"></div>
+      <div class="field"><label>Carrera:</label><input id="carrera" value="LICENCIATURA EN PEDAGOGÍA DE LA LENGUA Y LITERATURA (R-A)"></div>
+      <div class="field"><label>Ciclo:</label><input id="ciclo" value="PRIMER SEMESTRE"></div>
+      <div class="field"><label>Paralelo:</label><input id="paralelo" value="A"></div>
+    </div>
+    <div class="meta">
+      <div><b>Estudiante:</b> <input id="nombre" value="Alexander Valentino Caiza Salinas" style="border:0;border-bottom:1px solid #ddd;width:min(360px,70%);padding:4px"></div>
+      <div><b>Código matrícula:</b> <input id="codigo" value="000000" style="border:0;border-bottom:1px solid #ddd;width:100px;padding:4px"></div>
+      <div><b>Situación:</b> <input id="situacion" value="LEGALIZADA - DEFINITIVA" style="border:0;border-bottom:1px solid #ddd;width:220px;padding:4px"></div>
+    </div>
+    <div class="table-wrap">
+    <table id="grades">
+      <thead><tr><th>Código</th><th>Asignatura</th><th>Asis. parcial 1</th><th>% Asis. P1</th><th>CD1</th><th>PAE1</th><th>AAA1</th><th>Parcial 1</th><th>Asis. parcial 2</th><th>% Asis. P2</th><th>CD2</th><th>PAE2</th><th>AAA2</th><th>Parcial 2</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    </div>
+    <div class="actions">
+      <button onclick="addRow()">+ Agregar asignatura</button>
+      <button class="secondary" onclick="saveData()">Guardar cambios en este dispositivo</button>
+      <button class="secondary" onclick="loadData()">Recuperar datos guardados</button>
+    </div>
+    <div class="obs"><label for="observaciones">Observaciones:</label><textarea id="observaciones" placeholder="Escribe aquí tus observaciones..."></textarea></div>
+    <div class="bottom-actions"><button class="secondary" onclick="window.print()">Imprimir matrícula</button><button class="danger" onclick="resetPage()">Restablecer ejemplo</button></div>
+  </section>
+</main>
+</div>
+<footer>Portal académico de demostración · No pertenece ni está conectado a una institución educativa.</footer>
+<script>
+
+function login(event){
+  event.preventDefault();
+  const user=document.getElementById('loginUser').value.trim().toLowerCase();
+  const pass=document.getElementById('loginPass').value;
+  if(user==='alexander caiza' && pass==='Alex1911.'){
+    document.getElementById('loginScreen').style.display='none';
+    document.getElementById('loginPass').value='';
+  } else {
+    document.getElementById('loginError').textContent='Usuario o contraseña incorrectos.';
+  }
+  return false;
+}
+
+const initial = [
+ ["—","SOCIEDAD CONTEMPORÁNEA","20","100","2,85","2,89","2,40","8,14","","","","","",""],
+ ["—","FILOSOFÍA","32","100","3,33","3,24","2,81","9,38","","","","","",""],
+ ["—","COMUNICACIÓN EFECTIVA","26","100","2,71","2,92","2,70","8,33","","","","","",""],
+ ["—","CULTURA DIGITAL Y SOCIEDAD","32","100","1,98","2,68","3,57","8,23","","","","","",""],
+ ["—","LINGÜÍSTICA GENERAL","40","100","1,65","3,37","3,01","8,03","","","","","",""],
+ ["—","FUNDAMENTOS DE LA LECTURA","40","100","2,34","2,86","2,82","8,02","","","","","",""],
+ ["—","INGLÉS","40","100","2,78","2,78","2,78","8,34","","","","","",""]
+];
+function addRow(values){const tr=document.createElement('tr');const vals=values||Array(14).fill('');vals.forEach((v,i)=>{const td=document.createElement('td');if(i===1)td.className='subject';const inp=document.createElement('input');inp.value=v;inp.setAttribute('aria-label','Dato de asignatura');td.appendChild(inp);tr.appendChild(td)});document.getElementById('rows').appendChild(tr)}
+function fillRows(data){document.getElementById('rows').innerHTML='';data.forEach(addRow)}
+function getData(){return {fields:['periodo','carrera','ciclo','paralelo','nombre','codigo','situacion','observaciones'].reduce((o,id)=>(o[id]=document.getElementById(id).value,o),{}),rows:[...document.querySelectorAll('#rows tr')].map(tr=>[...tr.querySelectorAll('input')].map(i=>i.value))}}
+function saveData(){localStorage.setItem('portalDemoData',JSON.stringify(getData()));alert('Cambios guardados en este dispositivo.')}
+function loadData(){const raw=localStorage.getItem('portalDemoData');if(!raw){alert('Todavía no hay datos guardados.');return}const d=JSON.parse(raw);Object.entries(d.fields).forEach(([k,v])=>document.getElementById(k).value=v);fillRows(d.rows);updateName()}
+function updateName(){document.getElementById('sideName').innerHTML=(document.getElementById('nombre').value||'ESTUDIANTE').toUpperCase()+'<br><span style="font-weight:normal">Estudiante</span>'}
+document.getElementById('nombre').addEventListener('input',updateName);
+function resetPage(){if(confirm('¿Restablecer los datos de ejemplo?')){['periodo','carrera','ciclo','paralelo','nombre','codigo','situacion','observaciones'].forEach(id=>document.getElementById(id).value=({periodo:'Período 2026 - 25',carrera:'LICENCIATURA EN PEDAGOGÍA DE LA LENGUA Y LITERATURA (R-A)',ciclo:'PRIMER SEMESTRE',paralelo:'A',nombre:'Alexander Valentino Caiza Salinas',codigo:'000000',situacion:'LEGALIZADA - DEFINITIVA',observaciones:''})[id]);fillRows(initial);updateName()}}
+fillRows(initial);updateName();
+</script>
+</body></html>
